@@ -399,7 +399,6 @@
         }
 
         .happy {
-            color: #d32f2f;
             font-weight: bold;
             font-size: 1.2em;
         }
@@ -627,7 +626,7 @@
             </div>
             <p>最后更新：2026年12月06日，星期日</p>
             <br>
-            <p class="happy happy1"></p>
+            <p class="happy"></p>
         </div>
     </div>
     <script>
@@ -794,6 +793,11 @@
     <script>
         //到时间切换快乐
         const h_html = document.querySelectorAll('.happy');
+        function colorrr(color) {
+            h_html.forEach(el => {
+                el.style.color = color;
+            })
+        }
         function happying() {
             const wish = [];
             const happy = new Date();
@@ -807,18 +811,31 @@
 
             if (h_month === 10 && h_day >= 1 && h_day <= 7) {
                 wish.push('祝大家国庆节快乐！');
+                colorrr('#d32f2f');
             } if (lunar.getMonthInChinese() === '八' && lunar.getDayInChinese() === '十五') {
                 wish.push('祝大家中秋节快乐！');
+                colorrr('#d32f2f');
             } if (h_month === 9 && h_day === 10) {
                 wish.push('祝全体教师教师节快乐！');
+                colorrr('#d32f2f');
             } if (lunar2.getMonthInChinese() === '正' && lunar2.getDayInChinese() === '初一') {
                 wish.push('祝大家除夕快乐！');
+                colorrr('#d32f2f');
             } if (lunar.getMonthInChinese() === '正' && l_day >= 1 && l_day <= 15) {
-                wish.push('祝大家新年快乐！');
+                wish.push('🎉祝大家新年快乐！');
+                colorrr('#d32f2f');
             } if (lunar.getMonthInChinese() === '正' && lunar.getDayInChinese() === '十五') {
                 wish.push('祝大家元宵节快乐！');
-            } if(h_month === 1 && h_day === 1) {
+                colorrr('#d32f2f');
+            } if (h_month === 1 && h_day === 1) {
                 wish.push('祝大家元旦快乐！');
+                colorrr('#d32f2f');
+            } if (h_month === 12 && h_day === 24) {
+                wish.push('祝大家平安夜快乐！');
+                colorrr('#d32f2f');
+            } if (h_month === 12 && h_day === 25) {
+                wish.push('🎄祝大家圣诞节快乐！');
+                colorrr('#007fff');
             } else {
                 wish.push('');
             }
