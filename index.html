@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ysy12333的主页</title>
     <link rel="icon" href="/icon.png" type="image/png" sizes="32x32">
+    <script defer src="lunar.js"></script>
     <style>
         * {
             margin: 0;
@@ -624,7 +625,7 @@
                     <span class="source">访问源代码</span>
                 </a>
             </div>
-            <p>最后更新：2026年12月06日，星期日</p>
+            <p id="update">最后更新：2026年12月06日，星期日</p>
             <br>
             <p class="happy"></p>
         </div>
@@ -788,16 +789,26 @@
             menu_body.classList.remove('show');
             zhezhao.classList.remove('show');
         });
+
+        const update = document.getElementById('update');
+        fetch(location.href, {method: 'HEAD', cache: 'no-store'})
+            .then(r => r.headers.get('Last-Modified'))
+            .then(s => {
+                if (!s) return;
+                const d = new Date(s);
+                const text = d.toLocaleDateString('zh-CN', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    weekday: 'long'
+                }).replace('星期', '，星期');
+                update.textContent = `最后更新：${text}`;
+            });
     </script>
-    <script src="lunar.js"></script>
+    
     <script>
         //到时间切换快乐
         const h_html = document.querySelectorAll('.happy');
-        function colorrr(color) {
-            h_html.forEach(el => {
-                el.style.color = color;
-            })
-        }
         function happying() {
             const wish = [];
             const happy = new Date();
@@ -810,36 +821,43 @@
             const lunar2 = Lunar.fromDate(happy_chuxi);
 
             if (h_month === 10 && h_day >= 1 && h_day <= 7) {
-                wish.push('祝大家国庆节快乐！');
-                colorrr('#d32f2f');
+                wish.push({
+                    t: '🇨🇳祝大家国庆节快乐！',
+                    c: '#ff0000'});
             } if (lunar.getMonthInChinese() === '八' && lunar.getDayInChinese() === '十五') {
-                wish.push('祝大家中秋节快乐！');
-                colorrr('#d32f2f');
+                wish.push({
+                    t: '🥮祝大家中秋节快乐！',
+                    c: '#d32f2f'});
             } if (h_month === 9 && h_day === 10) {
-                wish.push('祝全体教师教师节快乐！');
-                colorrr('#d32f2f');
+                wish.push({
+                    t: '祝全体教师教师节快乐！',
+                    c: '#d32f2f'});
             } if (lunar2.getMonthInChinese() === '正' && lunar2.getDayInChinese() === '初一') {
-                wish.push('祝大家除夕快乐！');
-                colorrr('#d32f2f');
+                wish.push({
+                    t: '祝大家除夕快乐！',
+                    c: '#ff0000'});
             } if (lunar.getMonthInChinese() === '正' && l_day >= 1 && l_day <= 15) {
-                wish.push('🎉祝大家新年快乐！');
-                colorrr('#d32f2f');
+                wish.push({
+                    t: '🎉祝大家新年快乐！',
+                    c: '#ff0000'});
             } if (lunar.getMonthInChinese() === '正' && lunar.getDayInChinese() === '十五') {
-                wish.push('祝大家元宵节快乐！');
-                colorrr('#d32f2f');
+                wish.push({
+                    t: '🏮祝大家元宵节快乐！',
+                    c: '#d32f2f'});
             } if (h_month === 1 && h_day === 1) {
-                wish.push('祝大家元旦快乐！');
-                colorrr('#d32f2f');
+                wish.push({
+                    t: '祝大家元旦快乐！',
+                    c: '#d32f2f'});
             } if (h_month === 12 && h_day === 24) {
-                wish.push('祝大家平安夜快乐！');
-                colorrr('#d32f2f');
+                wish.push({
+                    t: '🍎祝大家平安夜快乐！',
+                    c: '#007fff'});
             } if (h_month === 12 && h_day === 25) {
-                wish.push('🎄祝大家圣诞节快乐！');
-                colorrr('#007fff');
-            } else {
-                wish.push('');
+                wish.push({
+                    t: '🎄祝大家圣诞节快乐！',
+                    c: '#007fff'});
             }
-            const textt = wish.join('<br>');
+            const textt = wish.map(a => `<p style='color:${a.c}'>${a.t}</p>`).join('');
             h_html.forEach(el => {
                 el.innerHTML = textt;
             });
