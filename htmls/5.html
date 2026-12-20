@@ -107,7 +107,7 @@
             const date1 = new Date();
             time.textContent = date1.toLocaleTimeString();
 
-            hue = (hue + 1.2) % 360;    //(hue + a) ，a = 36 ÷ 一个循环需要的秒数
+            hue = (hue + 0.12) % 360;    //(hue + a) ，a = 36 ÷ 一个循环需要的秒数
             time.style.color = `oklch(70% 0.13 ${hue})`;
         };
         update_time();
