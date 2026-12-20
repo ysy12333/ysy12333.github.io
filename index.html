@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ysy12333的主页</title>
     <link rel="icon" href="/icon.png" type="image/png" sizes="32x32">
-    <script defer src="lunar.js"></script>
+    <script async src="lunar.js"></script>
     <style>
         * {
             margin: 0;
@@ -582,7 +582,6 @@
                         <div class="file_name_s">选择合适的游戏模式。在框里输入数字，会给出要猜的数字区间，再猜一个数字，区间会缩小，直到猜中。</div>
                     </div>
                 </a>
-                </a>
                 <a href="/htmls/10.html" class="file-item" data-name="十进制二进制互相转换" data-desc="输入即转换，并展示过程" target="_blank">
                     <div class="file-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
@@ -625,7 +624,7 @@
                     <span class="source">访问源代码</span>
                 </a>
             </div>
-            <p id="update">最后更新：2026年12月06日，星期日</p>
+            <p id="update">最后更新：</p>
             <br>
             <p class="happy"></p>
         </div>
@@ -862,8 +861,8 @@
                 el.innerHTML = textt;
             });
         };
-        happying();
         setInterval(happying, 10000);
+        happying();
     </script>
 </body>
 </html>
