@@ -624,7 +624,7 @@
                     <span class="source">访问源代码</span>
                 </a>
             </div>
-            <p id="update">最后更新：</p>
+            <p id="update">最后更新：正在加载……</p>
             <br>
             <p class="happy"></p>
         </div>
@@ -804,7 +804,7 @@
                 update.textContent = `最后更新：${text}`;
             });
     </script>
-    
+    <script src="lunar.js"></script>
     <script>
         //到时间切换快乐
         const h_html = document.querySelectorAll('.happy');
@@ -861,8 +861,8 @@
                 el.innerHTML = textt;
             });
         };
-        setInterval(happying, 10000);
         happying();
+        setInterval(happying, 10000);
     </script>
 </body>
 </html>
